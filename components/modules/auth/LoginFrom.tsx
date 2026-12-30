@@ -38,14 +38,18 @@ const LoginFrom = () => {
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
-      const loginData = {
-        email: values.email,
-        password: values.password,
-      };
-      const result = await createLogin(loginData);
-      if (result.success) {
-        toast.success("Logged In Successful");
-        router.push("/dashboard");
+      const result = await createLogin(values);
+
+      if (result?.success) {
+        toast.success("Login Successful");
+
+        if (result?.data?.user?.role === "ADMIN") {
+          router.push("/dashboard");
+        } else {
+          router.push("/");
+        }
+      } else {
+        toast.error(result?.message || "Invalid credentials");
       }
     } catch (error) {
       console.error(error);

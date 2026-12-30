@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { createProjectServerAction } from "../../../actions/project/projectAction";
+import { ProjectAiCopilot } from "./ProjectAiCopilot";
 import { Card, CardContent, CardHeader, CardTitle } from "../../ui/card";
 import { Form } from "../../ui/form";
 import { Label } from "../../ui/label";
@@ -95,6 +96,26 @@ export default function ProjectCreateForm() {
         <CardContent>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+              <ProjectAiCopilot
+                title={form.watch("title")}
+                description={form.watch("description")}
+                technology={form.watch("technology")}
+                onApply={(suggestion) => {
+                  form.setValue("description", suggestion.polishedDescription, {
+                    shouldValidate: true,
+                  });
+                  form.setValue("features", suggestion.features.join(", "), {
+                    shouldValidate: true,
+                  });
+                  form.setValue(
+                    "technology",
+                    suggestion.technologies.join(", "),
+                    {
+                      shouldValidate: true,
+                    }
+                  );
+                }}
+              />
               {/* Title */}
               <div>
                 <Label htmlFor="title" className="text-gray-200">

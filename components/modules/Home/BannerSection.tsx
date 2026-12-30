@@ -1,140 +1,230 @@
 "use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Download, Eye, Loader2, Mail, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { FaAngleDown, FaCode, FaGithub, FaLinkedin } from "react-icons/fa";
+import { useState } from "react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { TypeAnimation } from "react-type-animation";
-import LightRays from "../../ui/LightRays";
+import { toast } from "sonner";
+import { downloadA4CvPdf } from "../../../lib/cv/generateCvPdf";
+import { getProfileData, getSocialLinks } from "../../../lib/data/portfolio";
+import { A4CvModal } from "../../shared/A4CvModal";
+import { Badge } from "../../ui/badge";
 import { BorderBeam } from "../../ui/border-beam";
-import { Dock, DockIcon } from "../../ui/dock";
-import { HoverBorderGradient } from "../../ui/hover-border-gradient";
+import { Button } from "../../ui/button";
+import OrbitSkillsCircle from "./OrbitSkillsCircle";
 
 export default function BannerSection() {
+  const reduce = useReducedMotion();
+  const profile = getProfileData();
+  const socialLinks = getSocialLinks();
+  const [cvOpen, setCvOpen] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+
+  const handleDownloadPdf = async () => {
+    setDownloading(true);
+    try {
+      await downloadA4CvPdf();
+      toast.success("Downloaded Mahabub-Alam-CV.pdf (A4)");
+    } catch {
+      toast.error("Failed to generate PDF.");
+    } finally {
+      setDownloading(false);
+    }
+  };
+
+  const githubUrl =
+    socialLinks.find((s) => s.icon === "github")?.url ||
+    "https://github.com/Mahabub2030";
+  const linkedinUrl =
+    socialLinks.find((s) => s.icon === "linkedin")?.url ||
+    "https://www.linkedin.com/in/mahabub-fullstack-developer/";
+
+  const typingSequence = profile.rotatingTitles.flatMap((title) => [
+    title,
+    1500,
+  ]);
+
   return (
-    <section className="relative  flex  bg-[#435663] items-center justify-center px-4 md:px-6 py-16 lg:py-0 overflow-hidden">
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <LightRays
-          raysOrigin="top-center"
-          raysColor="#00ffff"
-          raysSpeed={1.5}
-          lightSpread={1.8}
-          rayLength={1.2}
-          followMouse={true}
-          mouseInfluence={0.1}
-          noiseAmount={0.05}
-          distortion={0.03}
-          className="w-full h-full"
-        />
-      </div>
-      <div className="container grid grid-cols-1 lg:grid-cols-2 gap-10 items-center max-w-7xl w-full relative z-10">
-        {/* Left Side */}
-        <div>
-          <div className="mb-5">
-            <HoverBorderGradient className="">
-              <span className="inline-block text-gray-200 font-bold rounded-full text-base">
-                👋 Hey there!
-              </span>
-            </HoverBorderGradient>
+    <section
+      id="home"
+      className="relative flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-14 pb-24 lg:py-28 overflow-hidden"
+    >
+      <div className="max-w-[1400px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center relative z-10">
+        {/* Left Column — Developer Introduction & CTAs */}
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-7 space-y-7"
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/35 bg-card/70 backdrop-blur-md px-4 py-1.5 text-sm font-medium shadow-[0_0_24px_-6px_rgba(34,211,238,0.35)]">
+            <Sparkles className="size-4 text-cyan-400" />
+            <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent font-semibold">
+              {profile.badge}
+            </span>
           </div>
 
-          <h1 className="text-2xl text-gray-300 font-semibold leading-tight mb-2">
-            This &apos;is <span className="text-gray-300"> Mahabub ALam</span>
-          </h1>
+          <div className="space-y-4">
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.08 }}
+              className="text-lg sm:text-xl font-medium text-muted-foreground"
+            >
+              Hello, I&apos;m{" "}
+              <span className="text-foreground font-semibold">
+                Mahabub Alam
+              </span>{" "}
+              👋
+            </motion.p>
 
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-100 mb-4">
-            <TypeAnimation
-              sequence={[
-                "Full Stack Developer",
-                1500,
-                "Web Application Specialist",
-                1500,
-                "Creative Problem Solver",
-                1500,
-                "Team Player & Friendly Professional",
-                1500,
-              ]}
-              wrapper="span"
-              speed={30}
-              repeat={Infinity}
-            />
-          </h2>
-          <p className="text-gray-300 mb-7 text-lg">
-            A results-oriented Data Analyst with 4+ years of experience in
-            managing and analyzing data across online and offline platforms.
-            Expert in building interactive, user-friendly dashboards with
-            role-based data visualization to support informed decision-making
-            and business growth.
+            <motion.h1
+              initial={reduce ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.14 }}
+              className="text-4xl sm:text-5xl md:text-6xl xl:text-[68px] font-extrabold tracking-tight leading-[1.06]"
+            >
+              <span className="text-foreground">Mahabub </span>
+              <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent animate-gradient-x drop-shadow-[0_0_22px_rgba(56,189,248,0.3)]">
+                Alam
+              </span>
+            </motion.h1>
+
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.22 }}
+              className="text-2xl sm:text-3xl xl:text-[30px] font-semibold text-foreground/90 min-h-[2.6rem]"
+            >
+              <TypeAnimation
+                sequence={typingSequence}
+                wrapper="span"
+                speed={40}
+                repeat={Infinity}
+              />
+            </motion.div>
+          </div>
+
+          <p className="text-base sm:text-lg lg:text-[19px] text-muted-foreground max-w-2xl leading-relaxed">
+            {profile.introduction}
           </p>
 
-          {/* Buttons */}
-          <div className="flex gap-4 mb-4">
-            <Link href="/contact">
-              <button className="px-5 py-2 bg-gray-100 text-gray-950 rounded-md font-medium cursor-pointer">
-                Contact Me
-              </button>
-            </Link>
-            <a
-              href="https://drive.google.com/file/d/1PCYeAD5UYAZdpb2t86tIcLEXB6EstwGp/view?usp=sharing"
-              download="https://drive.google.com/file/d/1PCYeAD5UYAZdpb2t86tIcLEXB6EstwGp/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative flex items-center gap-2 px-6 py-2 font-medium text-gray-100 bg-[#020617] rounded-lg transition-colors duration-300 overflow-hidden border border-gray-700 cursor-pointer"
-            >
-              <FaAngleDown className="text-lg" />
-              <span>Resume</span>
+          {/* Specializations */}
+          <div className="flex flex-wrap gap-2">
+            {profile.specializations.map((spec) => (
+              <Badge
+                key={spec}
+                variant="secondary"
+                className="bg-card/70 border border-border/60 text-foreground/85 px-3 py-1 text-xs font-medium backdrop-blur-sm"
+              >
+                {spec}
+              </Badge>
+            ))}
+          </div>
 
-              {/* Border Beam Animation */}
+          {/* CTA Buttons */}
+          <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <Button
+              asChild
+              size="lg"
+              className="rounded-2xl h-12 px-6 text-base lg:text-[17px] font-semibold bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 text-white hover:opacity-95 shadow-lg shadow-cyan-500/20 gap-2"
+            >
+              <Link href="/#projects">
+                <span>View Projects</span>
+                <ArrowRight className="size-4" />
+              </Link>
+            </Button>
+
+            <Button
+              type="button"
+              size="lg"
+              variant="outline"
+              onClick={() => setCvOpen(true)}
+              className="rounded-2xl h-12 px-6 text-base lg:text-[17px] font-semibold border-cyan-500/40 bg-card/75 backdrop-blur-md hover:border-cyan-400 gap-2"
+            >
+              <Eye className="size-4 text-cyan-400" />
+              <span>View CV</span>
+            </Button>
+
+            <button
+              type="button"
+              onClick={handleDownloadPdf}
+              disabled={downloading}
+              className="relative inline-flex items-center gap-2 h-12 px-6 text-base lg:text-[17px] font-semibold rounded-2xl border border-border/70 bg-card/80 backdrop-blur-md hover:border-purple-500/50 transition-colors overflow-hidden cursor-pointer disabled:opacity-60"
+            >
+              {downloading ? (
+                <Loader2 className="size-4 animate-spin text-purple-400" />
+              ) : (
+                <Download className="size-4 text-purple-400" />
+              )}
+              <span>Download CV</span>
               <BorderBeam
-                size={40}
+                size={45}
                 initialOffset={20}
                 className="from-transparent via-cyan-400 to-transparent"
-                transition={{
-                  type: "spring",
-                  stiffness: 60,
-                  damping: 20,
-                }}
               />
-            </a>
+            </button>
+
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="rounded-2xl h-12 px-6 text-base lg:text-[17px] font-semibold border-border/70 bg-card/60 backdrop-blur-md gap-2"
+            >
+              <Link href="/#contact">
+                <Mail className="size-4" />
+                <span>Contact Me</span>
+              </Link>
+            </Button>
+
+            <Button
+              asChild
+              variant="ghost"
+              size="icon"
+              className="size-10 rounded-xl border border-border/50 bg-card/40 backdrop-blur-md"
+            >
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub Profile"
+              >
+                <FaGithub className="size-5" />
+              </a>
+            </Button>
+
+            <Button
+              asChild
+              variant="ghost"
+              size="icon"
+              className="size-10 rounded-xl border border-border/50 bg-card/40 backdrop-blur-md"
+            >
+              <a
+                href={linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn Profile"
+              >
+                <FaLinkedin className="size-5 text-[#0A66C2]" />
+              </a>
+            </Button>
           </div>
+        </motion.div>
 
-          {/* Social Icons */}
-
-          <div className="relative text-gray-200">
-            <Dock iconMagnification={60} iconDistance={100}>
-              <DockIcon className="">
-                <a
-                  href="https://github.com/Mahabub2030"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <FaGithub className="size-full text-2xl" />
-                </a>
-              </DockIcon>
-              <DockIcon className="">
-                <a
-                  href="https://www.linkedin.com/in/mahabub-fullstack-developer/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <FaLinkedin className="size-full text-2xl" />
-                </a>
-              </DockIcon>
-              <DockIcon className="bg-black/10 dark:bg-white/10">
-                <FaCode className="size-full text-2xl" />
-              </DockIcon>
-            </Dock>
-          </div>
-        </div>
-
-        {/* Right Side (Skills Circle with Animation) */}
-        {/* <OrbitSkillsCircle /> */}
-
-        {/* <Image
-            className="border rounded-3xl"
-            src={hero}
-            alt="Remote photo"
-            width={350}
-            height={350}
-          /> */}
+        {/* Right Column — Orbiting Skills Logo Circle (Previous Style) */}
+        <motion.div
+          initial={reduce ? false : { opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.12 }}
+          className="lg:col-span-5 relative flex items-center justify-center"
+        >
+          <OrbitSkillsCircle />
+        </motion.div>
       </div>
+
+      <A4CvModal open={cvOpen} onOpenChange={setCvOpen} />
     </section>
   );
 }

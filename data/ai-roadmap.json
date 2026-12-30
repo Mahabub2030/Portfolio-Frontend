@@ -1,0 +1,101 @@
+[
+  {
+    "phase": "Phase 1",
+    "title": "Python Fundamentals",
+    "status": "Currently Learning",
+    "icon": "code",
+    "topics": [
+      "Variables",
+      "Data Types",
+      "Operators",
+      "Conditions",
+      "Loops",
+      "Functions",
+      "Lists",
+      "Dictionaries",
+      "Tuples",
+      "Sets"
+    ]
+  },
+  {
+    "phase": "Phase 2",
+    "title": "Advanced Python",
+    "status": "Planned",
+    "icon": "cpu",
+    "topics": [
+      "OOP",
+      "Modules",
+      "Packages",
+      "Exception Handling",
+      "File Handling",
+      "Async Programming"
+    ]
+  },
+  {
+    "phase": "Phase 3",
+    "title": "Data Analysis",
+    "status": "Planned",
+    "icon": "chart",
+    "topics": [
+      "NumPy",
+      "Pandas",
+      "Matplotlib",
+      "Data Cleaning",
+      "Data Visualization"
+    ]
+  },
+  {
+    "phase": "Phase 4",
+    "title": "Machine Learning",
+    "status": "Planned",
+    "icon": "brain",
+    "topics": [
+      "Scikit-learn",
+      "Regression",
+      "Classification",
+      "Model Training",
+      "Model Evaluation"
+    ]
+  },
+  {
+    "phase": "Phase 5",
+    "title": "Deep Learning",
+    "status": "Planned",
+    "icon": "layers",
+    "topics": [
+      "Neural Networks",
+      "TensorFlow",
+      "PyTorch",
+      "NLP",
+      "Computer Vision"
+    ]
+  },
+  {
+    "phase": "Phase 6",
+    "title": "Generative AI",
+    "status": "Planned",
+    "icon": "bot",
+    "topics": [
+      "LLMs",
+      "Prompt Engineering",
+      "AI APIs",
+      "Embeddings",
+      "RAG",
+      "AI Agents",
+      "Vector Databases"
+    ]
+  },
+  {
+    "phase": "Phase 7",
+    "title": "AI Engineering",
+    "status": "Planned",
+    "icon": "rocket",
+    "topics": [
+      "FastAPI",
+      "AI Application Development",
+      "Model Deployment",
+      "MLOps",
+      "Full Stack AI Applications"
+    ]
+  }
+]

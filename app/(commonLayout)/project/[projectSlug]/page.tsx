@@ -1,11 +1,14 @@
+import { notFound } from "next/navigation";
 import ProjectDetailsCard from "../../../../components/modules/Project/ProjectDetailsCard";
-import { getProjectById } from "../../../../services/projectServices";
+import {
+  getAllProjects,
+  getProjectById,
+} from "../../../../services/projectServices";
 import { IProject } from "../../../../types";
 
 export const generateStaticParams = async () => {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_API}/project`);
-  const { data: projects } = await res.json();
-  return projects.map((project: IProject) => ({
+  const { data: projects } = await getAllProjects();
+  return (projects || []).map((project: IProject) => ({
     projectSlug: project.slug,
   }));
 };
@@ -18,8 +21,8 @@ export const generateMetadata = async ({
   const { projectSlug } = await params;
   const { data: project } = await getProjectById(projectSlug);
   return {
-    title: project.title,
-    description: project.description,
+    title: project?.title || "Project Details",
+    description: project?.description || "Explore project details",
   };
 };
 
@@ -30,8 +33,13 @@ const ProjectDetailsPage = async ({
 }) => {
   const { projectSlug } = await params;
   const { data: project } = await getProjectById(projectSlug);
+
+  if (!project) {
+    notFound();
+  }
+
   return (
-    <div className="bg-[#020617]">
+    <div>
       <ProjectDetailsCard project={project} />
     </div>
   );

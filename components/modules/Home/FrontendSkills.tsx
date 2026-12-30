@@ -36,7 +36,7 @@ export function FrontendSkills() {
 
   return (
     <div
-      className="relative flex h-[250px] lg:h-[300px] w-full items-center justify-center overflow-hidden mx-auto bg-[#020617] px-6"
+      className="relative flex h-[250px] lg:h-[300px] w-full items-center justify-center overflow-hidden mx-auto bg-transparent px-6"
       ref={containerRef}
     >
       <div className="flex size-full max-h-[200px] max-w-lg flex-col items-stretch justify-between">

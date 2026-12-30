@@ -8,6 +8,7 @@ import * as z from "zod";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { createBlogServerAction } from "../../../actions/blog/blogActions";
+import { BlogAiCopilot } from "./BlogAiCopilot";
 import { Card, CardContent, CardHeader, CardTitle } from "../../ui/card";
 import { Form } from "../../ui/form";
 import { Label } from "../../ui/label";
@@ -79,6 +80,21 @@ export default function BlogCreateForm() {
         <CardContent>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+              <BlogAiCopilot
+                title={form.watch("title")}
+                content={form.watch("content")}
+                onApply={(suggestion) => {
+                  form.setValue("title", suggestion.suggestedTitle, {
+                    shouldValidate: true,
+                  });
+                  form.setValue("excerpt", suggestion.excerpt, {
+                    shouldValidate: true,
+                  });
+                  form.setValue("tags", suggestion.tags.join(", "), {
+                    shouldValidate: true,
+                  });
+                }}
+              />
               {/* Title */}
               <div>
                 <Label htmlFor="title" className="text-gray-200">

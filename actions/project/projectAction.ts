@@ -83,7 +83,7 @@ export const deleteProjectServerAction = async (slug: string) => {
       },
     }
   );
-  if (!res.ok) throw new Error("Failed to delete blog");
+  if (!res.ok) throw new Error("Failed to delete project");
   revalidateTag("PROJECT", {});
   return await res.json();
 };

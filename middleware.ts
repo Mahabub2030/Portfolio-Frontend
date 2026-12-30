@@ -1,13 +1,30 @@
+import { jwtVerify } from "jose";
 import { NextRequest, NextResponse } from "next/server";
 
-// This function can be marked `async` if using `await` inside
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const token = request.cookies.get("token")?.value;
-  const url = request.nextUrl.clone();
+  const loginUrl = request.nextUrl.clone();
+  loginUrl.pathname = "/login";
 
   if (!token) {
-    url.pathname = "/login";
-    return NextResponse.redirect(url);
+    return NextResponse.redirect(loginUrl);
+  }
+
+  const secretKey = process.env.JWT_SECRET;
+  if (secretKey) {
+    try {
+      const secret = new TextEncoder().encode(secretKey);
+      const { payload } = await jwtVerify(token, secret);
+      if (payload.role && payload.role !== "ADMIN") {
+        const unauthorizedUrl = request.nextUrl.clone();
+        unauthorizedUrl.pathname = "/unauthorized";
+        return NextResponse.redirect(unauthorizedUrl);
+      }
+    } catch {
+      const response = NextResponse.redirect(loginUrl);
+      response.cookies.delete("token");
+      return response;
+    }
   }
 
   return NextResponse.next();

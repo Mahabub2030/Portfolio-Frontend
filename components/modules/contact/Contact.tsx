@@ -46,9 +46,15 @@ const Contact = () => {
     },
   });
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+    if (!accessKey) {
+      toast.error("Contact form is not configured yet.");
+      return;
+    }
+
     try {
       const formData = new FormData();
-      formData.append("access_key", "56c2cc3f-c0a1-4761-aeda-cf757b3415d3");
+      formData.append("access_key", accessKey);
       formData.append("name", values.name);
       formData.append("email", values.email);
       formData.append("message", values.message);
@@ -72,54 +78,54 @@ const Contact = () => {
     }
   };
   return (
-    <section className="relative bg-[#020617] min-h-screen px-4 py-12 max-w-7xl mx-auto lg:px-0">
+    <section
+      id="contact"
+      className="relative px-4 sm:px-6 lg:px-8 py-20 lg:py-28 max-w-[1400px] mx-auto"
+    >
       {/* Heading */}
-      <div className="text-center mb-12">
-        <h2 className="text-2xl md:text-3xl font-semibold text-center text-gray-100 mb-2">
-          Get in Touch
+      <div className="text-center mb-12 space-y-3">
+        <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight">
+          Get in{" "}
+          <span className="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+            Touch
+          </span>
         </h2>
-        <div className="flex justify-center mb-4">
-          <div className="flex flex-col gap-1">
-            <div className="w-24 h-[3px] bg-cyan-500 rounded-full mr-16"></div>
-            <div className="w-16 h-[3px] bg-purple-500 rounded-full "></div>
-          </div>
-        </div>
-        <p className="text-gray-300 max-w-xl mx-auto">
-          I’d love to hear from you! Whether you have a question or just want to
-          say hello, feel free to drop a message.
+        <p className="text-base sm:text-lg lg:text-[19px] text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          I&apos;d love to hear from you! Whether you have a project, opportunity,
+          or question, feel free to drop a message.
         </p>
       </div>
 
       {/* Contact Content */}
       <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
         {/* Contact Info */}
-        <Card className="relative bg-[#020617] py-5 shadow-md border border-gray-800">
+        <Card className="relative rounded-3xl bg-card/65 backdrop-blur-xl py-6 shadow-md border border-border/60">
           <BorderBeam duration={6} size={150} className="via-cyan-500" />
           <CardHeader>
-            <CardTitle className="text-xl md:text-2xl text-gray-100">
+            <CardTitle className="text-[22px] lg:text-2xl font-bold">
               Contact Info
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-6 text-gray-300 mt-4">
-            <div className="flex items-center gap-3">
-              <Mail className="text-cyan-500" />
+          <CardContent className="space-y-6 text-base lg:text-lg text-muted-foreground mt-4">
+            <div className="flex items-center gap-3.5">
+              <Mail className="text-cyan-500 shrink-0" />
               <span>mahabubalam407557@gmail.com</span>
             </div>
-            <div className="flex items-center gap-3">
-              <Phone className="text-cyan-500" />
+            <div className="flex items-center gap-3.5">
+              <Phone className="text-cyan-500 shrink-0" />
               <span>+966567065181</span>
             </div>
-            <div className="flex items-center gap-3">
-              <MapPin className="text-cyan-500" />
+            <div className="flex items-center gap-3.5">
+              <MapPin className="text-cyan-500 shrink-0" />
               <span>Dammam, Saudi Arabia</span>
             </div>
           </CardContent>
         </Card>
 
         {/* Contact Form */}
-        <Card className="bg-[#020617]  shadow-md border border-gray-800 py-5">
+        <Card className="rounded-3xl bg-card/65 backdrop-blur-xl shadow-md border border-border/60 py-6">
           <CardHeader>
-            <CardTitle className="text-2xl text-gray-100">
+            <CardTitle className="text-[22px] lg:text-2xl font-bold">
               Send Message
             </CardTitle>
           </CardHeader>
@@ -134,12 +140,12 @@ const Contact = () => {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-gray-300">Name</FormLabel>
+                      <FormLabel>Name</FormLabel>
                       <FormControl>
                         <Input
                           {...field}
                           placeholder="Your Name"
-                          className="bg-[#020617] text-gray-100 border-gray-800"
+                          className="bg-background/70 border-border/70 h-11"
                         />
                       </FormControl>
                       <FormMessage />
@@ -152,12 +158,12 @@ const Contact = () => {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-gray-300">Email</FormLabel>
+                      <FormLabel>Email</FormLabel>
                       <FormControl>
                         <Input
                           {...field}
                           placeholder="Your Email"
-                          className="bg-[#020617] text-gray-100 border-gray-800"
+                          className="bg-background/70 border-border/70 h-11"
                         />
                       </FormControl>
                       <FormMessage />
@@ -170,12 +176,12 @@ const Contact = () => {
                   name="message"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-gray-300">Message</FormLabel>
+                      <FormLabel>Message</FormLabel>
                       <FormControl>
                         <Textarea
                           {...field}
                           placeholder="Your Message"
-                          className="bg-[#020617] text-gray-100 border-gray-800 min-h-[150px]"
+                          className="bg-background/70 border-border/70 min-h-[150px]"
                         />
                       </FormControl>
                       <FormMessage />
@@ -185,7 +191,8 @@ const Contact = () => {
 
                 <Button
                   type="submit"
-                  className="w-full bg-cyan-600 hover:bg-cyan-700 text-gray-100"
+                  size="lg"
+                  className="w-full h-12 text-base font-semibold rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 text-white hover:opacity-95"
                 >
                   Send Message
                 </Button>

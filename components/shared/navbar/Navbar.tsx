@@ -1,144 +1,78 @@
 import Link from "next/link";
+import { FaGithub } from "react-icons/fa";
 import { getMe } from "../../../services/userServices";
-import TextAnimiton from "../../modules/Home/TextAnimiton";
 import { Button } from "../../ui/button";
-import { NavigationMenu, NavigationMenuList } from "../../ui/navigation-menu";
-import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover";
+import { ThemeToggle } from "../ThemeToggle";
+import { BrandLogo } from "./BrandLogo";
+import { FloatingNav } from "./FloatingNav";
+import { GenerateCvNavButton } from "./GenerateCvNavButton";
 import UserMenu from "./user-menu";
 
 export default async function Navbar() {
   const response = await getMe();
   const user = response?.data || null;
+
   return (
-    <header className="border-b border-gray-800 sticky top-0 z-50 backdrop-blur-2xl  bg-[#020617] shadow-sm text-gray-100 px-4 md:px-6 lg:px-0">
-      <div className="flex h-16 items-center justify-between gap-4 max-w-7xl mx-auto">
-        {/* Left side */}
-        <Link href="/" className="text-xl font-bold text-gray-300">
-          <TextAnimiton />
-        </Link>
-        <div className="flex flex-1 gap-2">
-          {/* Mobile menu trigger */}
-          <Popover>
-            <PopoverTrigger asChild>
+    <header className="sticky top-3 z-50 px-3 sm:px-6 lg:px-8 pointer-events-none">
+      <div className="max-w-[1440px] mx-auto pointer-events-auto">
+        {/* Rotating Gradient Border Wrapper */}
+        <div className="relative rounded-full p-[1.5px] overflow-hidden shadow-[0_8px_36px_-10px_rgba(56,189,248,0.3)]">
+          <div
+            aria-hidden="true"
+            className="absolute -inset-[120%] bg-[conic-gradient(from_0deg,rgba(34,211,238,0.75),rgba(59,130,246,0.75),rgba(168,85,247,0.8),rgba(34,211,238,0.75))] animate-spin-slow"
+          />
+
+          {/* Inner Glassmorphism Pill */}
+          <div className="relative flex h-16 md:h-[76px] items-center justify-between gap-3 rounded-full backdrop-blur-xl bg-background/85 dark:bg-slate-950/85 text-foreground px-4 sm:px-6 lg:px-8 transition-colors duration-300">
+            {/* Left: Animated Brand Logo */}
+            <BrandLogo />
+
+            {/* Center: Navigation Links */}
+            <div className="hidden xl:flex justify-center flex-1 min-w-0">
+              <FloatingNav />
+            </div>
+
+            {/* Right: GitHub, ThemeToggle, Generate CV, Auth, Mobile Menu */}
+            <div className="flex items-center justify-end gap-2 shrink-0">
               <Button
-                className="group size-8 md:hidden text-gray-200"
+                asChild
                 variant="ghost"
                 size="icon"
+                className="hidden sm:inline-flex size-9 rounded-full border border-border/60 bg-background/60 hover:border-cyan-500/50 hover:scale-105 transition-all"
               >
-                <svg
-                  className="pointer-events-none"
-                  width={16}
-                  height={16}
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  xmlns="http://www.w3.org/2000/svg"
+                <a
+                  href="https://github.com/Mahabub2030"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub Profile"
                 >
-                  <path
-                    d="M4 12L20 12"
-                    className="origin-center -translate-y-[7px] transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.1)] group-aria-expanded:translate-x-0 group-aria-expanded:translate-y-0 group-aria-expanded:rotate-[315deg]"
-                  />
-                  <path
-                    d="M4 12H20"
-                    className="origin-center transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.8)] group-aria-expanded:rotate-45"
-                  />
-                  <path
-                    d="M4 12H20"
-                    className="origin-center translate-y-[7px] transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.1)] group-aria-expanded:translate-y-0 group-aria-expanded:rotate-[135deg]"
-                  />
-                </svg>
+                  <FaGithub className="size-4" />
+                </a>
               </Button>
-            </PopoverTrigger>
-            <PopoverContent
-              align="start"
-              className="w-48 p-1 md:hidden bg-[#020617] border-gray-800  shadow-lg"
-            >
-              <NavigationMenu className="max-w-none *:w-full">
-                <NavigationMenuList className="flex-col items-start gap-0 md:gap-2">
-                  <Link
-                    href="/"
-                    className="block py-2 px-3 text-gray-100 rounded-md"
+
+              <ThemeToggle />
+
+              <GenerateCvNavButton className="hidden md:inline-flex" />
+
+              {user?.email ? (
+                <UserMenu user={user} />
+              ) : (
+                <Link href="/login" className="hidden 2xl:inline-block">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="border-border/70 bg-background/60 hover:bg-accent/70 rounded-full px-4"
                   >
-                    Home
-                  </Link>
-                  <Link
-                    href="/project"
-                    className="block py-2 px-3 text-gray-100 rounded-md"
-                  >
-                    Project
-                  </Link>
-                  <Link
-                    href="/blog"
-                    className="block py-2 px-3 text-gray-100 rounded-md"
-                  >
-                    Blog
-                  </Link>
-                  <Link
-                    href="/education"
-                    className="text-gray-200 font-medium hover:text-cyan-400 hover:font-normal transition-colors duration-200"
-                  >
-                    Education
-                  </Link>
-                  <Link
-                    href="/contact"
-                    className="block py-2 px-3 text-gray-100 rounded-md"
-                  >
-                    Contact
-                  </Link>
-                </NavigationMenuList>
-              </NavigationMenu>
-            </PopoverContent>
-          </Popover>
-        </div>
-        {/* Middle area */}
-        <NavigationMenu className="max-md:hidden">
-          <NavigationMenuList className="gap-10">
-            <Link
-              href="/"
-              className="text-gray-200 font-medium hover:text-cyan-400 hover:font-normal transition-colors duration-200"
-            >
-              Home
-            </Link>
-            <Link
-              href="/project"
-              className="text-gray-200  font-medium  hover:text-cyan-400 hover:font-normal transition-colors duration-200"
-            >
-              Project
-            </Link>
-            <Link
-              href="/blog"
-              className="text-gray-200 font-medium hover:text-cyan-400 hover:font-normal transition-colors duration-200"
-            >
-              Blog
-            </Link>
-            <Link
-              href="/education"
-              className="text-gray-200 font-medium hover:text-cyan-400 hover:font-normal transition-colors duration-200"
-            >
-              Education
-            </Link>
-            <Link
-              href="/contact"
-              className="text-gray-200 font-medium  hover:text-cyan-400 hover:font-normal transition-colors duration-200"
-            >
-              Contact
-            </Link>
-          </NavigationMenuList>
-        </NavigationMenu>
-        {/* Right side */}
-        <div className="flex flex-1 items-center justify-end gap-4">
-          {user?.email ? (
-            <UserMenu user={user} />
-          ) : (
-            <Link href="/login">
-              <Button className="border border-gray-700 bg-[#020617] text-gray-100">
-                Login
-              </Button>
-            </Link>
-          )}
+                    Login
+                  </Button>
+                </Link>
+              )}
+
+              <div className="xl:hidden">
+                <FloatingNav />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </header>

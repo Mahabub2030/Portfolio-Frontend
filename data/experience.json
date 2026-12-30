@@ -1,0 +1,26 @@
+[
+  {
+    "company": "Safari Co. Company",
+    "location": "King Fahad International Airport, Dammam",
+    "period": "2026 – Present",
+    "role": "Project Admin",
+    "bullets": [
+      "Coordinate with clients and internal teams for project updates and reporting.",
+      "Support project operations by managing and validating project data.",
+      "Control and analyze project-related data using online and offline systems.",
+      "Maintain, track, and organize project records efficiently."
+    ]
+  },
+  {
+    "company": "Nabatat Contracting Company",
+    "location": "Dammam, Saudi Arabia",
+    "period": "Feb 2021 – 2026",
+    "role": "Data Analyst",
+    "bullets": [
+      "Coordinate with clients for monthly submission comments and reporting.",
+      "Support HR operations by managing and validating employee data.",
+      "Control and analyze project-related data using online web systems.",
+      "Maintain, track, and organize offline data records efficiently."
+    ]
+  }
+]

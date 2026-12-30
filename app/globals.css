@@ -124,53 +124,61 @@
 }
 
 .dark {
-  --background: oklch(0.13 0.02 315);
-  --foreground: oklch(0.97 0 0);
+  --background: oklch(0.11 0.02 265);
+  --foreground: oklch(0.97 0.01 265);
 
-  --card: oklch(0.17 0.02 315);
+  --card: oklch(0.15 0.022 265);
   --card-foreground: var(--foreground);
 
-  --popover: oklch(0.17 0.02 315);
+  --popover: oklch(0.15 0.022 265);
   --popover-foreground: var(--foreground);
 
-  --primary: oklch(0.6 0.17 315);
-  --primary-foreground: oklch(0.14 0.02 315);
+  --primary: oklch(0.68 0.17 240);
+  --primary-foreground: oklch(0.11 0.02 265);
 
-  --secondary: oklch(0.25 0.03 315);
+  --secondary: oklch(0.22 0.03 275);
   --secondary-foreground: var(--foreground);
 
-  --muted: oklch(0.25 0.02 315);
-  --muted-foreground: oklch(0.7 0.03 315);
+  --muted: oklch(0.22 0.02 265);
+  --muted-foreground: oklch(0.72 0.03 265);
 
-  --accent: oklch(0.32 0.04 315);
+  --accent: oklch(0.26 0.04 285);
   --accent-foreground: var(--foreground);
 
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.6 0.16 315);
+  --ring: oklch(0.68 0.17 240);
 
-  --chart-1: oklch(0.6 0.17 315);
-  --chart-2: oklch(0.65 0.14 280);
-  --chart-3: oklch(0.7 0.12 240);
-  --chart-4: oklch(0.75 0.14 190);
-  --chart-5: oklch(0.65 0.18 350);
+  --chart-1: oklch(0.68 0.17 240);
+  --chart-2: oklch(0.65 0.18 285);
+  --chart-3: oklch(0.72 0.15 200);
+  --chart-4: oklch(0.75 0.14 170);
+  --chart-5: oklch(0.65 0.18 330);
 
-  --sidebar: oklch(0.17 0.02 315);
+  --sidebar: oklch(0.13 0.022 265);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: oklch(0.25 0.03 315);
+  --sidebar-accent: oklch(0.22 0.035 275);
   --sidebar-accent-foreground: var(--foreground);
-  --sidebar-border: var(--border);
+  --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: var(--ring);
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
   * {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground overflow-x-hidden;
   }
 }
 
@@ -178,6 +186,81 @@
   @keyframes shimmer {
     100% {
       transform: translateX(100%);
+    }
+  }
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes pulse-slow {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.85;
+      transform: scale(1.04);
+    }
+  }
+  @keyframes gradient-x {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+  .animate-marquee {
+    animation: marquee 34s linear infinite;
+  }
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+  .animate-pulse-slow {
+    animation: pulse-slow 8s ease-in-out infinite;
+  }
+  .animate-gradient-x {
+    background-size: 200% 200%;
+    animation: gradient-x 6s ease infinite;
+  }
+  .animate-spin-slow {
+    animation: spin 10s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee,
+    .animate-pulse-slow,
+    .animate-gradient-x,
+    .animate-spin-slow {
+      animation: none;
+    }
+  }
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    body * {
+      visibility: hidden;
+    }
+    #cv-a4-print-root,
+    #cv-a4-print-root * {
+      visibility: visible;
+    }
+    #cv-a4-print-root {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 210mm;
+      background: #ffffff !important;
+      color: #0f172a !important;
+      box-shadow: none !important;
+      transform: none !important;
     }
   }
 }

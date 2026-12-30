@@ -1,12 +1,22 @@
 "use client";
 
+import {
+  ExternalLink,
+  FilePlus2,
+  Files,
+  FolderKanban,
+  FolderPlus,
+  LayoutDashboard,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import logo from "../../assets/logo.png";
 import LogoutButton from "../modules/auth/LogOutButton";
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -17,80 +27,125 @@ import {
   SidebarRail,
 } from "../ui/sidebar";
 
-// This is sample data.
-const data = {
-  navMain: [
-    {
-      title: "Profile",
-      items: [
-        {
-          title: "Create Blog",
-          url: "/dashboard/create-blog",
-        },
-        {
-          title: "Manage Blog",
-          url: "/dashboard/manage-blog",
-        },
-        {
-          title: "Create Project",
-          url: "/dashboard/create-project",
-        },
-        {
-          title: "Manage Project",
-          url: "/dashboard/manage-project",
-        },
-      ],
-    },
-  ],
-};
+const navGroups = [
+  {
+    title: "Workspace",
+    items: [
+      {
+        title: "Overview",
+        url: "/dashboard",
+        icon: LayoutDashboard,
+      },
+    ],
+  },
+  {
+    title: "Content Studio",
+    items: [
+      {
+        title: "Create Blog",
+        url: "/dashboard/create-blog",
+        icon: FilePlus2,
+      },
+      {
+        title: "Manage Blogs",
+        url: "/dashboard/manage-blog",
+        icon: Files,
+      },
+      {
+        title: "Create Project",
+        url: "/dashboard/create-project",
+        icon: FolderPlus,
+      },
+      {
+        title: "Manage Projects",
+        url: "/dashboard/manage-project",
+        icon: FolderKanban,
+      },
+    ],
+  },
+];
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-  return (
-    <div className="bg-[#020617] flex flex-col h-full">
-      <Sidebar {...props} className="flex flex-col h-full">
-        <Link href="/">
-          <SidebarHeader className="bg-[#020617] pl-4">
-            <h1 className="text-secondary text-lg">Mahabub ALam</h1>
-            <Image
-              src={logo}
-              alt="Logo"
-              className="w-[100px] h-auto object-contain invert brightness-20"
-            />
-          </SidebarHeader>
-        </Link>
+  const pathname = usePathname();
 
-        {/* Sidebar Main Content */}
-        <SidebarContent className="bg-[#020617] text-gray-200 flex-1">
-          {data.navMain.map((item) => (
-            <SidebarGroup key={item.title}>
-              <SidebarGroupLabel className="text-gray-200 mb-3 text-sm font-normal">
-                <Link href="/dashboard">{item.title}</Link>
-              </SidebarGroupLabel>
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  {item.items.map((subItem) => (
-                    <SidebarMenuItem key={subItem.title}>
+  return (
+    <Sidebar {...props} className="border-r border-sidebar-border/70">
+      <SidebarHeader className="border-b border-sidebar-border/60 px-4 py-3">
+        <Link href="/" className="flex items-center justify-between gap-2 group">
+          <div>
+            <p className="text-sm font-semibold tracking-tight text-sidebar-foreground">
+              Mahabub ALam
+            </p>
+            <p className="text-xs text-muted-foreground">Portfolio Studio</p>
+          </div>
+          <Image
+            src={logo}
+            alt="Logo"
+            className="w-16 h-auto object-contain dark:invert dark:brightness-90"
+          />
+        </Link>
+      </SidebarHeader>
+
+      <SidebarContent className="px-2 py-3">
+        {navGroups.map((group) => (
+          <SidebarGroup key={group.title}>
+            <SidebarGroupLabel className="text-xs uppercase tracking-wider text-muted-foreground px-2 mb-1">
+              {group.title}
+            </SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {group.items.map((item) => {
+                  const Icon = item.icon;
+                  const isActive =
+                    item.url === "/dashboard"
+                      ? pathname === "/dashboard"
+                      : pathname.startsWith(item.url);
+
+                  return (
+                    <SidebarMenuItem key={item.title}>
                       <SidebarMenuButton
                         asChild
-                        className="hover:bg-gray-800 hover:text-gray-100 transition-all duration-200 mb-3"
+                        isActive={isActive}
+                        className={`transition-all duration-150 ${
+                          isActive
+                            ? "bg-gradient-to-r from-cyan-500/15 via-blue-500/10 to-purple-500/15 text-foreground font-medium border border-cyan-500/30"
+                            : "text-muted-foreground hover:text-foreground hover:bg-sidebar-accent/60"
+                        }`}
                       >
-                        <Link href={subItem.url}>{subItem.title}</Link>
+                        <Link href={item.url}>
+                          <Icon className="size-4" />
+                          <span>{item.title}</span>
+                        </Link>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
-                  ))}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
-          ))}
-        </SidebarContent>
+                  );
+                })}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
 
-        {/* ✅ Logout Button (Bottom) */}
-        <div className="p-4 border-t border-gray-800 bg-[#020617]">
-          <LogoutButton />
-        </div>
+        <SidebarGroup className="mt-auto">
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild className="text-muted-foreground hover:text-foreground">
+                  <Link href="/">
+                    <ExternalLink className="size-4" />
+                    <span>View Public Site</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
 
-        <SidebarRail />
-      </Sidebar>
-    </div>
+      <SidebarFooter className="p-3 border-t border-sidebar-border/60">
+        <LogoutButton />
+      </SidebarFooter>
+
+      <SidebarRail />
+    </Sidebar>
   );
 }

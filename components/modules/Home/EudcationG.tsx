@@ -1,131 +1,70 @@
 "use client";
 
-import React, { forwardRef, useRef } from "react";
-import { cn } from "../../../lib/utils";
-import { AnimatedBeam } from "../../ui/animated-beam";
-
-// ✅ Reusable circle component for visual beam connections
-const Circle = forwardRef<
-  HTMLDivElement,
-  { className?: string; children?: React.ReactNode }
->(({ className, children }, ref) => {
-  return (
-    <div
-      ref={ref}
-      className={cn(
-        "z-10 flex items-center justify-center rounded-full border border-gray-700 bg-gradient-to-br from-white/80 to-white/90 shadow-[0_0_20px_-12px_rgba(0,0,0,0.8)] shadow-gray-200",
-        className,
-      )}
-    >
-      {children}
-    </div>
-  );
-});
-
-Circle.displayName = "Circle";
+import { Award, GraduationCap } from "lucide-react";
+import { getEducationData } from "../../../lib/data/portfolio";
 
 export function Educations() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const div1Ref = useRef<HTMLDivElement>(null);
-  const div2Ref = useRef<HTMLDivElement>(null);
-  const div3Ref = useRef<HTMLDivElement>(null);
-  const div4Ref = useRef<HTMLDivElement>(null);
-  const div5Ref = useRef<HTMLDivElement>(null);
-  const div6Ref = useRef<HTMLDivElement>(null);
-  const div7Ref = useRef<HTMLDivElement>(null);
+  const educations = getEducationData();
 
   return (
-    <div
-      className="relative flex flex-col items-center justify-center w-full py-10 bg-[#020617] text-white overflow-hidden"
-      ref={containerRef}
-    >
-      {/* Section Title */}
-      <h1 className="text-3xl font-bold mb-8 text-center">Education</h1>
-
-      {/* Education Cards */}
-      <div className=" gap-8 max-w-4xl w-full px-6 py-6">
-        {/* 🎓 B.Sc. in CSE */}
-        <div className="p-6 bg-[#0f172a] rounded-2xl shadow-lg border border-gray-700 hover:scale-[1.02] transition-transform duration-300">
-          <h2 className="text-xl font-semibold text-gray-100">
-            🎓 B.Sc. in Computer Science & Program
-          </h2>
-          <p className="text-gray-400 mt-1">Dhaka, Bangladesh | 2016 – 2020</p>
-          <p className="text-gray-300 mt-3">
-            Focused on software development, algorithms, and data management
-            systems with hands-on projects and research.
-          </p>
+    <div className="flex flex-col w-full p-6 md:p-8 space-y-6">
+      <div className="flex items-center gap-3.5">
+        <div className="size-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400">
+          <GraduationCap className="size-6" />
         </div>
-
-        {/* 💻 Frontend Developer Course */}
-        <div className="p-6 mt-10 bg-[#0f172a] rounded-2xl shadow-lg border border-gray-700 hover:scale-[1.02] transition-transform duration-300">
-          <h2 className="text-xl font-semibold text-gray-100">
-            💻 Frontend Developer
+        <div>
+          <h2 className="text-2xl lg:text-[26px] font-bold tracking-tight">
+            Education &amp; Training
           </h2>
-          <p className="text-gray-400 mt-1">Programming Hero (Batch-10)</p>
-          <p className="text-gray-300 mt-3">
-            Learned modern frontend technologies including React, Tailwind CSS,
-            JavaScript ES6+, and responsive web design.
+          <p className="text-sm text-muted-foreground">
+            Academic Background &amp; Certifications
           </p>
         </div>
       </div>
 
-      {/* ✅ Current Learning Note */}
-      <div className="mt-8 text-center max-w-2xl px-6">
-        <p className="text-gray-300 text-lg">
-          🚀 Currently driving toward{" "}
-          <span className="text-blue-400 font-semibold">
-            Full Stack Developer
-          </span>{" "}
-          at SECO — building{" "}
-          <span className="text-emerald-400 font-semibold">
-            friendly & scalable
-          </span>{" "}
-          web solutions.
-        </p>
+      {/* Timeline */}
+      <div className="relative pl-6 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-purple-400 before:via-blue-500/50 before:to-transparent">
+        {educations.map((edu) => (
+          <div
+            key={edu.degree}
+            className="relative p-5 md:p-6 rounded-2xl border border-border/60 bg-background/60 backdrop-blur-md space-y-2 hover:border-purple-500/40 transition-colors"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute -left-[21px] top-7 size-3 rounded-full bg-purple-400 ring-4 ring-background shadow-[0_0_12px_rgba(168,85,247,0.8)]"
+            />
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <h3 className="text-xl lg:text-[22px] font-bold text-foreground">
+                {edu.degree}
+              </h3>
+              <span className="text-xs font-semibold px-3 py-1 rounded-full border border-border/70 bg-card/70 text-purple-500 dark:text-purple-400">
+                {edu.period}
+              </span>
+            </div>
+            <p className="text-sm text-muted-foreground flex items-center gap-1.5">
+              {edu.institution.includes("Programming Hero") && (
+                <Award className="size-4 text-amber-400 shrink-0" />
+              )}
+              <span>{edu.institution}</span>
+            </p>
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed pt-1">
+              {edu.description}
+            </p>
+          </div>
+        ))}
       </div>
 
-      {/* 🎨 Animated Beams (Optional Visual Effect) */}
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={div1Ref}
-        toRef={div4Ref}
-        curvature={-75}
-        endYOffset={-10}
-      />
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={div2Ref}
-        toRef={div4Ref}
-      />
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={div3Ref}
-        toRef={div4Ref}
-        curvature={75}
-        endYOffset={10}
-      />
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={div5Ref}
-        toRef={div4Ref}
-        curvature={-75}
-        endYOffset={-10}
-        reverse
-      />
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={div6Ref}
-        toRef={div4Ref}
-        reverse
-      />
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={div7Ref}
-        toRef={div4Ref}
-        curvature={75}
-        endYOffset={10}
-        reverse
-      />
+      <div className="p-5 rounded-2xl border border-border/60 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 text-sm sm:text-base text-muted-foreground">
+        Continuously advancing as a{" "}
+        <span className="text-foreground font-semibold">
+          Full Stack Developer
+        </span>{" "}
+        while expanding into{" "}
+        <span className="text-cyan-400 font-semibold">
+          Python, AI &amp; Machine Learning
+        </span>
+        .
+      </div>
     </div>
   );
 }

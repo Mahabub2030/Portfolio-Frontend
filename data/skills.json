@@ -1,0 +1,75 @@
+[
+  {
+    "id": "frontend",
+    "title": "Frontend Development",
+    "description": "Modern, accessible, and responsive web interfaces.",
+    "items": [
+      { "name": "HTML5", "key": "html5", "status": "Experienced" },
+      { "name": "CSS3", "key": "css3", "status": "Experienced" },
+      { "name": "JavaScript", "key": "javascript", "status": "Experienced" },
+      { "name": "TypeScript", "key": "typescript", "status": "Experienced" },
+      { "name": "React.js", "key": "react", "status": "Experienced" },
+      { "name": "Next.js", "key": "nextjs", "status": "Experienced" },
+      { "name": "Tailwind CSS", "key": "tailwind", "status": "Experienced" },
+      { "name": "shadcn/ui", "key": "shadcn", "status": "Experienced" },
+      { "name": "Redux Toolkit", "key": "redux", "status": "Experienced" },
+      { "name": "Framer Motion", "key": "framer", "status": "Familiar" }
+    ]
+  },
+  {
+    "id": "backend",
+    "title": "Backend Development",
+    "description": "Scalable REST APIs, authentication, and server architecture.",
+    "items": [
+      { "name": "Node.js", "key": "nodejs", "status": "Experienced" },
+      { "name": "Express.js", "key": "express", "status": "Experienced" },
+      { "name": "REST API", "key": "restapi", "status": "Experienced" },
+      { "name": "Python", "key": "python", "status": "Currently Learning" },
+      { "name": "FastAPI", "key": "fastapi", "status": "Currently Learning" }
+    ]
+  },
+  {
+    "id": "database",
+    "title": "Database Engineering",
+    "description": "Relational & NoSQL data modeling, caching, and queries.",
+    "items": [
+      { "name": "PostgreSQL", "key": "postgresql", "status": "Experienced" },
+      { "name": "MongoDB", "key": "mongodb", "status": "Experienced" },
+      { "name": "Prisma ORM", "key": "prisma", "status": "Experienced" },
+      { "name": "Mongoose", "key": "mongoose", "status": "Experienced" },
+      { "name": "Redis", "key": "redis", "status": "Familiar" },
+      { "name": "Neon", "key": "neon", "status": "Familiar" }
+    ]
+  },
+  {
+    "id": "tools",
+    "title": "Development Tools",
+    "description": "Version control, containers, testing, and cloud deployment.",
+    "items": [
+      { "name": "Git", "key": "git", "status": "Experienced" },
+      { "name": "GitHub", "key": "github", "status": "Experienced" },
+      { "name": "VS Code", "key": "vscode", "status": "Experienced" },
+      { "name": "Postman", "key": "postman", "status": "Experienced" },
+      { "name": "Vercel", "key": "vercel", "status": "Experienced" },
+      { "name": "Docker", "key": "docker", "status": "Familiar" },
+      { "name": "npm", "key": "npm", "status": "Experienced" },
+      { "name": "Bun", "key": "bun", "status": "Familiar" }
+    ]
+  },
+  {
+    "id": "ai-ml",
+    "title": "AI & Machine Learning",
+    "description": "Actively building foundations in Python, ML, and Generative AI.",
+    "items": [
+      { "name": "Python", "key": "python", "status": "Currently Learning" },
+      { "name": "NumPy", "key": "numpy", "status": "Currently Learning" },
+      { "name": "Pandas", "key": "pandas", "status": "Currently Learning" },
+      { "name": "Matplotlib", "key": "matplotlib", "status": "Currently Learning" },
+      { "name": "Scikit-learn", "key": "scikitlearn", "status": "Currently Learning" },
+      { "name": "TensorFlow", "key": "tensorflow", "status": "Currently Learning" },
+      { "name": "PyTorch", "key": "pytorch", "status": "Currently Learning" },
+      { "name": "Generative AI", "key": "genai", "status": "Currently Learning" },
+      { "name": "Google Gemini API", "key": "gemini", "status": "Familiar" }
+    ]
+  }
+]

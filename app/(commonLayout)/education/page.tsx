@@ -5,67 +5,46 @@ import { BorderBeam } from "../../../components/ui/border-beam";
 import { Card } from "../../../components/ui/card";
 
 export const metadata: Metadata = {
-  title: "Mahabub - Projects | FullStack Developer Portfolio",
+  title: "Mahabub - Education & Experience | FullStack Developer Portfolio",
   description:
-    "Browse my portfolio projects built with React.js, Next.js, Node.js, Express.js, MongoDB, Mongoose, Prisma, PostgreSQL, TailwindCSS, JavaScript, TypeScript, and Redux. Showcasing clean UI, strong functionality, and modern web development.",
+    "Explore Mahabub Alam's academic background and professional experience across data analysis and full-stack software development.",
 };
 
-const ProjectPage = async () => {
+const EducationPage = async () => {
   return (
-    <section className="py-16  bg-[#020617]">
-      <div className="container mx-auto px-4 md:px-6 lg:px-0 max-w-7xl">
-        <h1 className="text-2xl md:text-3xl font-semibold text-center text-gray-100 mb-2">
-          🎓 Education & Experience
-        </h1>
-        <div className="flex justify-center mt-2">
-          <div className="flex flex-col items-start justify-end gap-1">
-            <div className="w-24 h-[3px] bg-cyan-500 rounded-full mx-1"></div>
-            <div className="w-16 h-[3px] bg-purple-500 rounded-full mx-2"></div>
-          </div>
+    <section className="py-16 px-4 md:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center space-y-2 mb-10">
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
+            Education &amp; Experience
+          </h1>
+          <p className="text-muted-foreground text-base sm:text-lg">
+            Academic foundations and professional journey
+          </p>
         </div>
 
-        <p className="text-gray-300 text-xl text-center mt-4 ">
-          Education & Experience
-        </p>
-        <div className="grid md:grid-cols-2 gap-5 lg:gap-10 mt-10">
-          <div>
-            <Card className="relative w-full overflow-hidden">
-              <Educations />
-              <BorderBeam
-                duration={6}
-                size={400}
-                className="from-transparent via-purple-500 to-transparent"
-              />
-              <BorderBeam
-                duration={6}
-                delay={3}
-                size={400}
-                borderWidth={2}
-                className="from-transparent via-cyan-500 to-transparent"
-              />
-            </Card>
-          </div>
-          <div>
-            <Card className="relative w-full overflow-hidden">
-              <Experience />
-              <BorderBeam
-                duration={6}
-                size={400}
-                className="from-transparent via-cyan-500 to-transparent"
-              />
-              <BorderBeam
-                duration={6}
-                delay={3}
-                size={400}
-                borderWidth={2}
-                className="from-transparent via-purple-500 to-transparent"
-              />
-            </Card>
-          </div>
+        <div className="grid md:grid-cols-2 gap-6 lg:gap-10">
+          <Card className="relative w-full overflow-hidden bg-card/65 backdrop-blur-xl border-border/60">
+            <Educations />
+            <BorderBeam
+              duration={6}
+              size={400}
+              className="from-transparent via-purple-500 to-transparent"
+            />
+          </Card>
+
+          <Card className="relative w-full overflow-hidden bg-card/65 backdrop-blur-xl border-border/60">
+            <Experience />
+            <BorderBeam
+              duration={6}
+              size={400}
+              className="from-transparent via-cyan-500 to-transparent"
+            />
+          </Card>
         </div>
       </div>
     </section>
   );
 };
 
-export default ProjectPage;
+export default EducationPage;

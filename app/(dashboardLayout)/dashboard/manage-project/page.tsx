@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import ManageProjectCard from "../../../../components/modules/Project/ManageProjectCard";
 import { getAllProjects } from "../../../../services/projectServices";
-import { IProjectFormData } from "../../../../types";
+import { IProject } from "../../../../types";
 
 export const metadata: Metadata = {
   title: "Mahabub - Manage Project | Portfolio Dashboard",
@@ -14,7 +14,7 @@ const ManageProjectPage = async () => {
   return (
     <div className="py-10 px-4 lg:px-10">
       <div className="grid grid-cols-1 gap-6">
-        {projects?.map((project: IProjectFormData) => (
+        {(projects ?? []).map((project: IProject) => (
           <ManageProjectCard key={project.id} project={project} />
         ))}
       </div>

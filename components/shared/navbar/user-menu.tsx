@@ -1,9 +1,9 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import { BoltIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import profile from "../../../assets/profile.jpg";
+import profile from "../../../assets/mahabub.png";
+import { IUser } from "../../../types";
 import { Avatar, AvatarFallback } from "../../ui/avatar";
 import { Button } from "../../ui/button";
 import {
@@ -15,7 +15,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "../../ui/dropdown-menu";
-export default function UserMenu({ user }: { user: any }) {
+export default function UserMenu({ user }: { user: IUser }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>

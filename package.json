@@ -30,6 +30,7 @@
     "jose": "^6.1.0",
     "js-cookie": "^3.0.5",
     "jsonwebtoken": "^9.0.2",
+    "jspdf": "^4.2.1",
     "lucide-react": "^0.544.0",
     "motion": "^12.23.22",
     "next": "^16.1.1",

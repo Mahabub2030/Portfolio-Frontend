@@ -1,142 +1,62 @@
 "use client";
 
-import React, { forwardRef, useRef } from "react";
-import { cn } from "../../../lib/utils";
-import { AnimatedBeam } from "../../ui/animated-beam";
-
-const Circle = forwardRef<
-  HTMLDivElement,
-  { className?: string; children?: React.ReactNode }
->(({ className, children }, ref) => {
-  return (
-    <div
-      ref={ref}
-      className={cn(
-        "z-10 flex items-center justify-center rounded-full border border-gray-700 bg-gradient-to-br from-white/80 to-white/90 shadow-[0_0_20px_-12px_rgba(0,0,0,0.8)] shadow-gray-200",
-        className,
-      )}
-    >
-      {children}
-    </div>
-  );
-});
-
-Circle.displayName = "Circle";
+import { Briefcase } from "lucide-react";
+import { getExperienceData } from "../../../lib/data/portfolio";
 
 export function Experience() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const div1Ref = useRef<HTMLDivElement>(null);
-  const div2Ref = useRef<HTMLDivElement>(null);
-  const div3Ref = useRef<HTMLDivElement>(null);
-  const div4Ref = useRef<HTMLDivElement>(null);
-  const div5Ref = useRef<HTMLDivElement>(null);
-  const div6Ref = useRef<HTMLDivElement>(null);
-  const div7Ref = useRef<HTMLDivElement>(null);
+  const experiences = getExperienceData();
 
   return (
-    <div
-      className="relative flex flex-col items-center justify-center w-full py-10 bg-[#435663] text-white overflow-hidden"
-      ref={containerRef}
-    >
-      <h1 className="text-3xl font-bold mb-8 text-center">Experience</h1>
-
-      <div className="flex flex-col items-center gap-6 text-center max-w-3xl px-6">
-        <div className="space-y-2">
-          <h2 className="text-xl font-semibold text-gray-100">
-            🏢 Nabatat Contracting Company
-          </h2>
-          <p className="text-gray-400">
-            Dammam, Saudi Arabia &nbsp;|&nbsp; Feb 2021 – 2026
-          </p>
-          <p className="text-gray-300 font-medium">Position: Data Analyst</p>
+    <div className="flex flex-col w-full p-6 md:p-8 space-y-6">
+      <div className="flex items-center gap-3.5">
+        <div className="size-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+          <Briefcase className="size-6" />
         </div>
-
-        <ul className="text-gray-400 text-left list-disc list-inside space-y-1">
-          <li>
-            Coordinate with clients for monthly submission comments and
-            reporting.
-          </li>
-          <li>
-            Support HR operations by managing and validating employee data.
-          </li>
-          <li>
-            Control and analyze project-related data using online web systems.
-          </li>
-          <li>
-            Maintain, track, and organize offline data records efficiently.
-          </li>
-        </ul>
-      </div>
-      <div className="flex flex-col items-center gap-6 text-center max-w-3xl px-6">
-        <div className="space-y-2">
-          <h2 className="text-xl font-semibold text-gray-100">
-            🏢 Safari Co. Company
+        <div>
+          <h2 className="text-2xl lg:text-[26px] font-bold tracking-tight">
+            Professional Experience
           </h2>
-          <p className="text-gray-400">
-            King Fahad International Airport, Dammam &nbsp;|&nbsp; 2026 –
-            Present
+          <p className="text-sm text-muted-foreground">
+            Professional Roles &amp; Data Operations
           </p>
-          <p className="text-gray-300 font-medium">Position: Project Admin</p>
         </div>
-
-        <ul className="text-gray-400 text-left list-disc list-inside space-y-1">
-          <li>
-            Coordinate with clients and internal teams for project updates and
-            reporting.
-          </li>
-          <li>
-            Support project operations by managing and validating project data.
-          </li>
-          <li>
-            Control and analyze project-related data using online and offline
-            systems.
-          </li>
-          <li>Maintain, track, and organize project records efficiently.</li>
-        </ul>
       </div>
 
-      {/* Optional animated lines between circles (can be removed if not used) */}
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={div1Ref}
-        toRef={div4Ref}
-        curvature={-75}
-        endYOffset={-10}
-      />
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={div2Ref}
-        toRef={div4Ref}
-      />
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={div3Ref}
-        toRef={div4Ref}
-        curvature={75}
-        endYOffset={10}
-      />
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={div5Ref}
-        toRef={div4Ref}
-        curvature={-75}
-        endYOffset={-10}
-        reverse
-      />
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={div6Ref}
-        toRef={div4Ref}
-        reverse
-      />
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={div7Ref}
-        toRef={div4Ref}
-        curvature={75}
-        endYOffset={10}
-        reverse
-      />
+      {/* Timeline */}
+      <div className="relative pl-6 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-cyan-400 before:via-blue-500/50 before:to-transparent">
+        {experiences.map((exp) => (
+          <div
+            key={exp.company}
+            className="relative p-5 md:p-6 rounded-2xl border border-border/60 bg-background/60 backdrop-blur-md space-y-3 hover:border-cyan-500/40 transition-colors"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute -left-[21px] top-7 size-3 rounded-full bg-cyan-400 ring-4 ring-background shadow-[0_0_12px_rgba(34,211,238,0.8)]"
+            />
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 className="text-xl lg:text-[22px] font-bold text-foreground">
+                  {exp.company}
+                </h3>
+                <p className="text-sm text-muted-foreground">{exp.location}</p>
+              </div>
+              <span className="text-xs font-semibold px-3 py-1 rounded-full border border-border/70 bg-card/70 text-cyan-500 dark:text-cyan-400">
+                {exp.period}
+              </span>
+            </div>
+
+            <p className="text-base font-semibold text-foreground/90">
+              Position: {exp.role}
+            </p>
+
+            <ul className="text-sm sm:text-base text-muted-foreground list-disc list-inside space-y-1.5 leading-relaxed">
+              {exp.bullets.map((bullet) => (
+                <li key={bullet}>{bullet}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

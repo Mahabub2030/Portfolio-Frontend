@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import ProjectUpdateForm from "../../../../../components/modules/Project/ProjectUpdateForm";
 import { getProjectById } from "../../../../../services/projectServices";
 
@@ -8,6 +9,11 @@ const ProjectUpdatePage = async ({
 }) => {
   const { slug } = await params;
   const { data: project } = await getProjectById(slug);
+
+  if (!project) {
+    notFound();
+  }
+
   return (
     <div className="bg-[#020617] min-h-screen flex justify-center items-start py-10 px-4 lg:px-10">
       <div className="w-full max-w-3xl border border-gray-800 rounded-md shadow-md p-6">

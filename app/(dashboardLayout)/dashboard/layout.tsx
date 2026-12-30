@@ -1,25 +1,24 @@
+import { AmbientBackground } from "../../../components/shared/AmbientBackground";
+import { DashboardHeader } from "../../../components/shared/DashboardHeader";
+import { AppSidebar } from "../../../components/shared/Sidebar";
 import {
   SidebarInset,
   SidebarProvider,
-  SidebarTrigger,
 } from "../../../components/ui/sidebar";
-import { AppSidebar } from "../../../components/shared/Sidebar";
 import { Toaster } from "../../../components/ui/sonner";
 
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="bg-[#020617]">
+    <div className="relative min-h-screen bg-background/75 text-foreground">
+      <AmbientBackground variant="subtle" />
       <SidebarProvider>
         <AppSidebar />
-        <SidebarInset>
-          <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4 bg-[#020617] text-gray-200  border-gray-800">
-            <SidebarTrigger className="-ml-1" />
-          </header>
-          <div className="flex flex-1 flex-col bg-[#020617]">
+        <SidebarInset className="bg-transparent">
+          <DashboardHeader />
+          <main className="flex flex-1 flex-col">
             {children}
             <Toaster richColors />
-            {/* <div className="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" /> */}
-          </div>
+          </main>
         </SidebarInset>
       </SidebarProvider>
     </div>

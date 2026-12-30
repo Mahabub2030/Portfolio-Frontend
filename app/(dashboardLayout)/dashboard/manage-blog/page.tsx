@@ -1,8 +1,7 @@
 import { Metadata } from "next";
-import ManageBlogCard, {
-  Blog,
-} from "../../../../components/modules/Blogs/ManageBlogCard";
+import ManageBlogCard from "../../../../components/modules/Blogs/ManageBlogCard";
 import { getAllBlogs } from "../../../../services/blogServices";
+import { IBlog } from "../../../../types";
 
 export const metadata: Metadata = {
   title: "Mahabub - Manage Blog | Portfolio Dashboard",
@@ -15,7 +14,7 @@ const ManageBlogPage = async () => {
   return (
     <div className="py-10 px-4 lg:px-10">
       <div className="grid grid-cols-1 gap-6">
-        {blogs?.map((blog: Blog) => (
+        {(blogs ?? []).map((blog: IBlog) => (
           <ManageBlogCard key={blog.id} blog={blog} />
         ))}
       </div>

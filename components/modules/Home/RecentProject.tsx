@@ -1,39 +1,44 @@
-const RecentProject = async () => {
+import { ArrowRight, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { Button } from "../../ui/button";
+
+const RecentProject = () => {
   return (
-    <section className="relative pt-14 px-4 md:px-6 lg:px-0 overflow-hidden bg-[#020617]">
-      {/* Top Radiant Gradient */}
-      <div
-        className="absolute top-0 left-0 w-full h-20 
-    bg-gradient-to-b 
-    from-cyan-500/10 
-    to-[#020617] 
-    z-0"
-      ></div>
-      {/* https://drive.google.com/file/d/1WVuAdr5UF6x68UIfDpcrk0VuVA71qQy1/view?usp=sharing */}
-      <div className="relative z-10 max-w-7xl mx-auto text-center">
-        {/* Portfolio Showcase Badge */}
-        <span className="inline-block bg-cyan-400/60 text-gray-100 text-xs font-semibold px-4 py-1 rounded-full mb-4 uppercase tracking-wider">
-          Recent Project
-        </span>
-
-        {/* Featured Projects Title */}
-        <h2 className="text-2xl md:text-3xl font-semibold mb-2 text-gray-100">
-          Featured Projects
-        </h2>
-
-        {/* Underline for Title */}
-        <div className="flex justify-center mb-7">
-          <div className="flex flex-col items-start justify-end gap-1">
-            <div className="w-24 h-[3px] bg-cyan-500 rounded-full mx-8"></div>
-            <div className="w-16 h-[3px] bg-purple-500 rounded-full mx-12"></div>
-          </div>
+    <section
+      id="projects"
+      className="relative pt-20 pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden"
+    >
+      <div className="relative z-10 max-w-[1400px] mx-auto text-center space-y-4">
+        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/35 bg-card/60 backdrop-blur-md px-4 py-1.5 text-sm font-medium text-cyan-400">
+          <Sparkles className="size-4" />
+          <span>Featured Work</span>
         </div>
 
-        {/* Description */}
-        <p className="text-lg text-gray-300 max-w-3xl mx-auto mb-10">
-          A collection of my recent work across various technologies and
-          domains. Each project represents unique challenges and solutions.
+        <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight">
+          Featured{" "}
+          <span className="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+            Projects
+          </span>
+        </h2>
+
+        <p className="text-base sm:text-lg lg:text-[19px] text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+          A collection of my full-stack applications across Next.js, TypeScript,
+          Node.js, Express.js, Prisma, and PostgreSQL.
         </p>
+
+        <div className="pt-2">
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="rounded-full text-base px-6 gap-2"
+          >
+            <Link href="/projects">
+              <span>Explore All Projects</span>
+              <ArrowRight className="size-4" />
+            </Link>
+          </Button>
+        </div>
       </div>
     </section>
   );

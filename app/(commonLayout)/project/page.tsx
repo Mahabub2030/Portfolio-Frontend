@@ -1,34 +1,27 @@
 import { Metadata } from "next";
-import ProjectCard from "../../../components/modules/Project/ProjectCard";
+import { ProjectCatalog } from "../../../components/modules/Project/ProjectCatalog";
 import { getAllProjects } from "../../../services/projectServices";
-import { IProject } from "../../../types";
 
 export const metadata: Metadata = {
-  title: "Mahabub - Home | FullStack Developer Portfolio",
+  title: "Mahabub - Projects | FullStack Developer Portfolio",
   description:
-    "Welcome to Mahabub's portfolio. Explore projects, blogs, and professional profile built with React, Next.js, and JavaScript.",
+    "Welcome to Mahabub's portfolio. Explore projects, blogs, and professional profile built with React, Next.js, and TypeScript.",
 };
 
 const ProjectPage = async () => {
   const { data: projectData } = await getAllProjects();
   return (
-    <div className="bg-[#020617]">
-      <div className="py-12 max-w-7xl mx-auto px-4 lg:px-0">
-        <h1 className="text-2xl md:text-3xl font-semibold text-center text-gray-100 mb-2">
-          All Projects
-        </h1>
-        <div className="flex justify-center mb-8">
-          <div className="flex flex-col gap-1">
-            <div className="w-24 h-[3px] bg-cyan-500 rounded-full ml-10"></div>
-            <div className="w-16 h-[3px] bg-purple-500 rounded-full ml-16"></div>
-          </div>
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {projectData.map((project: IProject) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
+    <div className="py-12 max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <h1 className="text-2xl md:text-3xl font-semibold text-center mb-2">
+        All Projects
+      </h1>
+      <div className="flex justify-center mb-8">
+        <div className="flex flex-col gap-1">
+          <div className="w-24 h-[3px] bg-cyan-500 rounded-full ml-10"></div>
+          <div className="w-16 h-[3px] bg-purple-500 rounded-full ml-16"></div>
         </div>
       </div>
+      <ProjectCatalog projects={projectData ?? []} />
     </div>
   );
 };

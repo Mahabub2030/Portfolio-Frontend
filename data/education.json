@@ -1,0 +1,14 @@
+[
+  {
+    "degree": "B.Sc. in Computer Science & Program",
+    "institution": "Dhaka, Bangladesh",
+    "period": "2016 – 2020",
+    "description": "Focused on software development, algorithms, and data management systems with hands-on projects and research."
+  },
+  {
+    "degree": "Frontend Developer",
+    "institution": "Programming Hero (Batch-10)",
+    "period": "Completed",
+    "description": "Learned modern frontend technologies including React, Tailwind CSS, JavaScript ES6+, and responsive web design."
+  }
+]
