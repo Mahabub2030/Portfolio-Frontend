@@ -1,7 +1,14 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Download, Eye, Loader2, Mail, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  Download,
+  Eye,
+  Loader2,
+  Mail,
+  Sparkles,
+} from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
@@ -74,10 +81,7 @@ export default function BannerSection() {
               className="text-lg sm:text-xl font-medium text-muted-foreground"
             >
               Hello, I&apos;m{" "}
-              <span className="text-foreground font-semibold">
-                Mahabub Alam
-              </span>{" "}
-              👋
+              <span className="text-foreground font-semibold">this</span> 👋
             </motion.p>
 
             <motion.h1
@@ -88,7 +92,7 @@ export default function BannerSection() {
             >
               <span className="text-foreground">Mahabub </span>
               <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent animate-gradient-x drop-shadow-[0_0_22px_rgba(56,189,248,0.3)]">
-                Alam
+                Al@m
               </span>
             </motion.h1>
 

@@ -79,7 +79,7 @@ cp .env.example .env.local
 
 Required variables:
 
-- `NEXT_PUBLIC_BASE_API`: Base URL of your backend REST API (e.g. `http://localhost:8000/api/v1`)
+- `NEXT_PUBLIC_BASE_API`: Base URL of your backend REST API (e.g. `https://portfolio-backend-two-azure-74.vercel.app/api/v1`)
 - `JWT_SECRET`: Secret used to verify admin JWT cookies in Next.js middleware
 - `NEXT_PUBLIC_WEB3FORMS_KEY`: Web3Forms public access key for the `/contact` form
 - `GEMINI_API_KEY`: Server-side Google Gemini API key (never expose with `NEXT_PUBLIC_`)

@@ -1,5 +1,7 @@
 "use server";
+
 import { cookies } from "next/headers";
+import { unstable_rethrow } from "next/navigation";
 
 export const getMe = async () => {
   try {
@@ -26,6 +28,9 @@ export const getMe = async () => {
     const data = await res.json();
     return data;
   } catch (error) {
+    // Preserve Next.js internal rendering errors
+    unstable_rethrow(error);
+
     console.error("Error in getMe:", error);
     return null;
   }

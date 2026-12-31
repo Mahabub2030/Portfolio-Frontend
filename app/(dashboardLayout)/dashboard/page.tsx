@@ -13,7 +13,7 @@ import {
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import profile from "../../../assets/profile.jpg";
+import profile from "../../../assets/mahabub.png";
 import { Badge } from "../../../components/ui/badge";
 import { Button } from "../../../components/ui/button";
 import {
