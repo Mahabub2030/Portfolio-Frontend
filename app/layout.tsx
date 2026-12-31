@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mahabub ALam - Home | FullStack Developer Portfolio",
+  title: "Mahabub Alam - Home | FullStack Developer Portfolio",
   description:
-    "Welcome to Mahabub ALam's portfolio. Explore projects, blogs, and professional profile built with React, Next.js, and TypeScript.",
+    "Welcome to Mahabub Alam's portfolio. Explore projects, blogs, and professional profile built with React, Next.js, and TypeScript.",
 };
 
 export default function RootLayout({
@@ -37,6 +37,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <Toaster richColors />
+          {/* <WelcomeIntro /> */}
           {children}
         </ThemeProvider>
       </body>

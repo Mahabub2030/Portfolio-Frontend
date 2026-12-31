@@ -74,15 +74,40 @@ export default function BannerSection() {
           </div>
 
           <div className="space-y-4">
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.08 }}
-              className="text-lg sm:text-xl font-medium text-muted-foreground"
-            >
-              Hello, I&apos;m{" "}
-              <span className="text-foreground font-semibold">this</span> 👋
-            </motion.p>
+            <p className="text-lg sm:text-xl font-medium text-muted-foreground">
+              <span className="sr-only">Hi, this is Mahabub</span>
+              <motion.span
+                aria-hidden="true"
+                initial={reduce ? false : "hidden"}
+                animate="visible"
+                variants={{
+                  visible: { transition: { staggerChildren: 0.06 } },
+                }}
+              >
+                {Array.from("Hi, this is Mahabub").map((char, i) => (
+                  <motion.span
+                    key={i}
+                    variants={{
+                      hidden: { opacity: 0 },
+                      visible: { opacity: 1 },
+                    }}
+                    className={
+                      i >= 13 ? "text-foreground font-semibold" : undefined
+                    }
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </motion.span>{" "}
+              <motion.span
+                aria-hidden="true"
+                className="inline-block origin-bottom-right"
+                animate={reduce ? undefined : { rotate: [0, 18, -8, 18, 0] }}
+                transition={{ duration: 1.2, delay: 1.2 }}
+              >
+                👋
+              </motion.span>
+            </p>
 
             <motion.h1
               initial={reduce ? false : { opacity: 0, y: 14 }}
