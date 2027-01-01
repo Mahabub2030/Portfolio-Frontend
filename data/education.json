@@ -10,5 +10,11 @@
     "institution": "Programming Hero (Batch-10)",
     "period": "Completed",
     "description": "Learned modern frontend technologies including React, Tailwind CSS, JavaScript ES6+, and responsive web design."
+  },
+  {
+    "degree": "Full stack Web Development",
+    "institution": "Programming Hero ",
+    "period": "Completed",
+    "description": "Completed an intensive Full-Stack Web Development program focused on building production-ready web applications. Mastered modern frontend technologies including React, Tailwind CSS, JavaScript (ES6+), and responsive web design, alongside backend architecture, REST APIs, database integration, and end-to-end deployment."
   }
 ]
